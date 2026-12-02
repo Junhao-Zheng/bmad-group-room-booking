@@ -274,8 +274,19 @@
       try {
         const status = select.value;
         const result = await request(`/api/bookings/mine${status ? `?${new URLSearchParams({status})}` : ""}`, controller.signal);
-        renderList(result);
-        announce(feedback, `${listMessage(result, status)} 取消后列表已刷新，日程和可用性将在进入预约页查询时更新。`);
+        if (!result || !Array.isArray(result.items) || result.total !== result.items.length || !result.items.every(window.BookingContracts.booking))
+          throw new Error("Invalid booking list");
+        cachedList = result;
+        if (roomFilter) {
+          const selected = roomFilter.value;
+          roomFilter.replaceChildren(new Option("全部会议室", ""));
+          for (const item of result.items) if (!Array.from(roomFilter.options).some(option => option.value === String(item.room.id)))
+            roomFilter.add(new Option(`${item.room.name} · ${item.room.location}`, String(item.room.id)));
+          roomFilter.value = selected;
+        }
+        renderFiltered();
+        if (!roomFilter?.value && !dateFilter?.value)
+          announce(feedback, `${listMessage(result, status)} 取消后列表已刷新，日程和可用性将在进入预约页查询时更新。`);
       } catch (error) {
         if (expired(error, detailFeedback, true, false)) focusTarget = detailFeedback;
         else announce(feedback, "取消已成功，但列表刷新失败。请点击“查看预约”刷新。", true, false);

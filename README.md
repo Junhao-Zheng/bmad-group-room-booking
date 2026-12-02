@@ -4,7 +4,7 @@
 
 > **Word 版项目说明文档（含小组成员名单、与 BMAD 智能体交互过程及最终文件结构）：** [`README.docx`](README.docx)
 >
-> **交付状态：** 数据库 **schema v7**（`08:00—22:00`、≥3 人、任意整分钟判重）；**264 项 Python + 415 项 JS 测试全通**；Chrome 桌面/手机双视口通过；`bmad-doc-sync-audit` 门禁 **PASS（0 漂移）**；[演示视频（6分53秒）](demo/room-booking-demo.mp4) · [交付核对表](docs/course-audit.md)。
+> **交付状态：** 数据库 **schema v7**（`08:00—22:00`、≥3 人、任意整分钟判重）；**264 项 Python + 415 项 JS 测试全通**；Chrome 桌面/手机双视口通过；`bmad-doc-sync-audit` 门禁 **PASS（0 漂移）**；[演示视频（7分14秒）](demo/room-booking-demo.mp4) · [交付核对表](docs/course-audit.md)。
 
 ## 小组成员名单与分工
 
@@ -62,7 +62,7 @@ bmad-group-room-booking/
 ├── scripts/                     # 28 个初始化、迁移、审计与 NFR 验证脚本
 ├── tests/                       # 264 项 Python + 415 项 JS 自动化测试
 ├── docs/                        # 交付核对、追踪矩阵、分工与实验证据库
-└── demo/room-booking-demo.mp4   # 6 分 53 秒、1440×900 实操演示视频
+└── demo/room-booking-demo.mp4   # 7 分 14 秒、1440×900 实操演示视频
 ```
 
 ## 本地快速启动（评审机复现）
