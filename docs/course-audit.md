@@ -15,7 +15,7 @@
 | 7. 源码 + 测试（按 README 可运行，每条 NFR 有测试证据） | [booking_app/](../booking_app/)、[tests/](../tests/)、[verification.md](verification.md) | 🟢 齐备：264 项 Python + 415 项 JS 测试全部通过（0 跳过）；v7 双视口 Chrome、重启持久化、迁移及 NFR-03（P95 = 19.772 ms）齐备 |
 | 8. `decision-log.md`（≥15 条，≥5 条否决/实质修改 AI 输出） | [decision-log.md](../decision-log.md) | 🟢 齐备：25 条人类决定，其中 **8 项实质修改**（D-005/006/007/010/012/015/017/025）全部完成代码实现与验收闭环 |
 | 9. `retrospective.md`（五项指标 + 实验 A 结论 + 讲义三问与文献） | [retrospective.md](../retrospective.md)、[experiment-a-results.md](experiment-a-results.md) | 🟢 齐备：涵盖规划深度三档分析、五项指标、实验 A 诚实负结果与反转条件、5 条规则拦截实证、Brooks/Scrum Guide/Nygard 文献对照；实验 B 注明免做 |
-| 10. `README.md` + 演示录屏 + AI 声明与分工 | [README.md](../README.md)、[room-booking-demo.mp4](../demo/room-booking-demo.mp4)、[demonstration-plan.md](demonstration-plan.md)、[team-contribution-plan.md](team-contribution-plan.md) | 🟢 齐备：优化评审机启动步骤、完整披露工具与模型版本、统一三人分工口径；新版录屏兼顾取舍决策、架构追踪、实操与实验复盘 |
+| 10. `README.md` + `README.docx` + 演示录屏 + AI 声明与分工 | [README.md](../README.md)、[README.docx](../README.docx)、[room-booking-demo.mp4](../demo/room-booking-demo.mp4)、[demonstration-plan.md](demonstration-plan.md)、[team-contribution-plan.md](team-contribution-plan.md) | 🟢 齐备：已交付 Word 版与 Markdown 版双份总说明（含三位同学姓名学号分工、BMAD 交互全过程、最终项目文件结构、启动指引与工具模型披露）；15 章节演示录屏已完成 |
 | 加分项：`bmb` 自定义工作流或智能体（≤5 分） | [bmb-custom-workflow.md](bmb-custom-workflow.md)、[bmad-doc-sync-audit](../.agents/skills/bmad-doc-sync-audit/SKILL.md) | 🟢 已完成：定制文档-代码同步审计工作流并挂钩 `_bmad/custom/bmad-build.toml`，实测 Before（45 错误）→ After（0 错误 PASS） |
 
 ## 2. 核心业务变更验收闭环
