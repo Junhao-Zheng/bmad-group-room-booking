@@ -2,7 +2,7 @@
 
 这是最初仅完成产品简述时保存的历史交接说明。该阶段后来已实际执行，当前权威需求为[PRD](../_bmad-output/planning-artifacts/PRD.md)；不要把下列历史请求当作仍未执行的任务。PRD的AI技术评审也不代表教师门禁通过。
 
-项目目录：`/Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking`。
+项目目录：`.`。
 
 在该目录的新会话中执行以下任务：
 

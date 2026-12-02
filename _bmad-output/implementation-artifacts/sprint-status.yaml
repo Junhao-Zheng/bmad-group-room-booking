@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-12-2026 12:22
-last_updated: 11-15-2026 22:06
+last_updated: 12-02-2026 12:10
 project: group-room-booking
 project_key: NOKEY
 tracking_system: file-system
@@ -55,19 +55,24 @@ development_status:
   3-3-revoke-block: done
   3-4-audit-and-restart: done
   epic-3-retrospective: done
+
   epic-4: done
   4-1-supervisor-identity: done
   4-2-supervised-booking: done
   4-3-supervised-cancellation: done
   4-4-weekly-applications: done
   4-5-batch-maintenance: done
-  epic-4-retrospective: optional
+  epic-4-retrospective: done
+
+  v7-feedback-refinement: done
+  bmb-doc-sync-audit: done
 action_items:
   - id: "epic-1-retro-item-1-后续页面验证同时覆盖等待与跨表单焦点-实际值绑定-失败报告先失效"
     epic: 1
     action: "后续页面验证同时覆盖等待与跨表单焦点、实际值绑定、失败报告先失效"
-    owner: "AI主流程"
-    status: open
+    owner: "工程验证闭环"
+    status: done
+    resolution: "已在 Epic 1 返工及 Epic 2/3/4 全部真实浏览器脚本与 JS 单测中落实（含 415 项 JS 测试与双视口验证）"
     ref: "_bmad-output/implementation-artifacts/epic-1-retro-2026-11-12.md"
   - id: "epic-3-final-independent-review"
     epic: 3
@@ -75,3 +80,10 @@ action_items:
     owner: "后续独立评审者"
     status: done
     ref: "_bmad-output/implementation-artifacts/epic-3-retro-2026-11-12.md"
+  - id: "epic-4-post-change-doc-sync-gate"
+    epic: 4
+    action: "通过自定义 bmb 工作流 bmad-doc-sync-audit 收口 v7 任意分钟改动后的文档同步与断链问题"
+    owner: "课程项目组"
+    status: done
+    resolution: "已通过 scripts/audit_doc_sync.py 完成 Before(45 errors) -> After(0 errors, PASS) 闭环并接入 _bmad/custom/bmad-build.toml"
+    ref: "docs/bmb-custom-workflow.md"

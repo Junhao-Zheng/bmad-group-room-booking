@@ -8,9 +8,9 @@ baseline_commit: 3f0349edf4cb0dedd85e269fdb1530cd67aa95d5
 story_key: 1-2-room-schedule
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-1-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/implementation-artifacts/epic-1-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Story 1.2 — 查看会议室和共享日程
@@ -21,7 +21,7 @@ context:
 
 **Problem:** 已登录课题组成员需要查看会议室与指定北京日期的占用，用于安排活动。
 
-**Approach:** 在已完成1.1身份基础上交付可操作的目录与日程页面/API；追踪FR-05/07/22、NFR-02、ADR-02/03/06、UX-DR3/4/9/10。仓库为 `/Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking`。
+**Approach:** 在已完成1.1身份基础上交付可操作的目录与日程页面/API；追踪FR-05/07/22、NFR-02、ADR-02/03/06、UX-DR3/4/9/10。仓库为 `.`。
 
 ## Boundaries & Constraints
 

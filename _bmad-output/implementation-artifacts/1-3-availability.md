@@ -8,9 +8,9 @@ baseline_commit: ea3fba136e8b6c3cbd5bc373c167a8527376981f
 story_key: 1-3-availability
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-1-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/implementation-artifacts/epic-1-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Story 1.3 — 按时段和人数找到可用房间
@@ -20,7 +20,7 @@ context:
 ## Intent
 
 **Problem:** 成员需要按将来时段和人数找出可用房间，以便选择资源。
-**Approach:** 在目录和日程基础上提供查询API与中文表单。追踪FR-06/09/10/11/22、NFR-03、ADR-02/03/06、UX-DR4/9/10。仓库 `/Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking`。
+**Approach:** 在目录和日程基础上提供查询API与中文表单。追踪FR-06/09/10/11/22、NFR-03、ADR-02/03/06、UX-DR4/9/10。仓库 `.`。
 
 ## Boundaries & Constraints
 
@@ -46,7 +46,7 @@ context:
 - web.py新增认证GET适配器；home.html提供start/end datetime-local(step1800)/attendees(min1 step1)有label表单，明确北京时间及查询不锁资源。现有目录/日程/登录退出保持。
 - 新独立作用域availability.js，或抽取直接复用的通用查询助手，避免修改现有协议；等待/空/字段错误/失效重新登录/网络超时与条件保留清楚；textContent、20秒覆盖响应正文、finally恢复控件。
 - 新tests/test_availability.py，复用合成夹具/固定Clock，不继承已有test类；测边界、容量相等、半开相邻、跨日停用、取消释放、精确DTO、超长人数与权限。
-- 可复跑真实性能脚本和结果是本故事交付；准备资料在仓库外 `/Users/mima0000/Documents/Codex/2026-11-12/bmad-b/work/performance_draft.py` 与 `verify_nfr_draft.py`，只借用需要的HTTP客户端/固定server/seed性能组件并核对，不能把未来尚未实现的一致性调用合入本故事脚本。固定10房间1000预约包含历史/将来/取消记录，槽必须一致；独立库独立账号，安全退出清理；200样本与20预热都保存，正确性对独立fixture预期，性能包含HTTP完整读取。
+- 可复跑真实性能脚本和结果是本故事交付；准备资料在仓库外 `../../work/performance_draft.py` 与 `verify_nfr_draft.py`，只借用需要的HTTP客户端/固定server/seed性能组件并核对，不能把未来尚未实现的一致性调用合入本故事脚本。固定10房间1000预约包含历史/将来/取消记录，槽必须一致；独立库独立账号，安全退出清理；200样本与20预热都保存，正确性对独立fixture预期，性能包含HTTP完整读取。
 
 ## Tasks & Acceptance
 

@@ -8,9 +8,9 @@ baseline_commit: 795c65285aabb99d86d74a1b240deaa57ba9b1f8
 story_key: 3-4-audit-and-restart
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-3-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/implementation-artifacts/epic-3-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Story 3.4 — 查询操作证据并在重启后继续使用

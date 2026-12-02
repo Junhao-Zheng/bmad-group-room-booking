@@ -7,8 +7,8 @@ route: dispatch
 baseline_commit: abb72911742e59d3aa5d60c28e1f60ca384add13
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Epic 3 完成后修补

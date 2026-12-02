@@ -9,9 +9,9 @@ experiment_baseline_commit: b0ce58a9b66144db5a4b15f61376132fa3f210e4
 story_key: 3-3-revoke-block
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-3-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/implementation-artifacts/epic-3-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Story 3.3 — 撤销尚未结束的停用

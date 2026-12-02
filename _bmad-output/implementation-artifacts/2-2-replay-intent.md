@@ -8,9 +8,9 @@ baseline_commit: 6ed26f50a70aa652df1796ff6d360240af70ca5c
 story_key: 2-2-replay-intent
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-2-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/implementation-artifacts/epic-2-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Story 2.2 — 确认重复提交和网络重试结果

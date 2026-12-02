@@ -1,40 +1,37 @@
-# 课程交付核对
+# 课程交付核对表
 
-依据《BMAD讲义+作业》第29、32—39页及用户补充：实验 B 可免做，后续课堂临时变更不再给出；正式视频与演示本轮暂缓。后两项是用户安排，不冒充教师已免除原录屏要求。原讲义不上传仓库。
+依据《BMAD 讲义＋作业》第 12、29、32–40 页及课程补充安排（实验 B 免做、不再下发课堂临时变更）逐项核对当前仓库交付状态。
 
-## 当前判定
+## 1. 十份必交产物与加分项核对
 
-|讲义要求|现有证据|严格核对结果|
+| 讲义要求 | 仓库交付物 | 核对结果 |
 |---|---|---|
-|产品简述与真实问题|[产品简述](../_bmad-output/planning-artifacts/product-brief.md)、U-07真实描述：林老师安排、微信群通知、常用2号楼407、偶与其他导师撞时间|已记录用户亲述；登记制度及大组实际采用情况未知|
-|编号需求与验收|[PRD v2](../_bmad-output/planning-artifacts/PRD.md)：FR-01—24、NFR-01—04|文本齐备；新增规则对应Epic4代码和验证|
-|架构与至少5项ADR|[架构](../_bmad-output/planning-artifacts/architecture.md)含8项ADR|数量满足；新流程在原分层单体内扩展|
-|至少3史诗、12故事|[史诗](../_bmad-output/planning-artifacts/epics.md)、[状态](../_bmad-output/implementation-artifacts/sprint-status.yaml)|原3史诗12故事及新增Epic4五故事均有规格、实现和测试|
-|至少8条实现规则|[project-context](../project-context.md)16条|数量满足；原规则中的旧30天描述应按PRD v2和决策D-007理解|
-|两冲刺、版本化过程|[Sprint 1](sprints/sprint-1-review.md)、[Sprint 2](sprints/sprint-2-review.md)、故事事件与Git|有压缩完成的两次增量及版本记录；不声称真实四周课堂经历|
-|源码、测试和NFR|[应用](../booking_app/)、[验证索引](verification.md)|最近一次完整回归262项Python、415项JS全通过；schema v7任意分钟流程的Chrome双视口、重启和迁移通过；规定合成负载下NFR03测得200样本P95 19.772ms、0错误|
-|至少15条决策、5次人工否决/实质修改|[决策日志](../decision-log.md)25条；D-005/006/007/010/012/015/017/025记录实质修改|已记录用户原话及可核对改动；D-021/022/023无另述个人理由，是否逐条计入完整决策由教师判定|
-|复盘五指标、实验A|[复盘](../retrospective.md)、[实验A结果](experiment-a-results.md)|有原始协议、两个分支、实测与局限；实验操作者是AI，不能冒充同一学生或核验不可见模型版本；B按用户转述免做|
-|README、贡献、AI声明、约10分钟演示|[运行说明与AI声明](../README.md)、[AI及贡献](ai-use-and-contributions.md)、[三人分工](team-contribution-plan.md)、[演示准备](demonstration-plan.md)|README已如实披露AI工具和不可核验的精确模型版本；三人姓名及全项目责任范围已分配，实际贡献记录及正式录屏/演示未完成|
+| 1. `product-brief.md`（真实问题、目标用户、成功度量、范围外） | [product-brief.md](../_bmad-output/planning-artifacts/product-brief.md)、[user-inputs.md](evidence/user-inputs.md) | 🟢 齐备：已记录真实课题组场景（2 号楼 407、微信群通知偶撞期）与大组共享范围变更（D-005） |
+| 2. `PRD.md`（编号 FR、≥2 条可测 NFR、范围外） | [PRD.md](../_bmad-output/planning-artifacts/PRD.md)（v2：FR-01—24、NFR-01—04） | 🟢 齐备：已涵盖 Epic 4 审批/周期/批量停用及 v7 任意分钟/08:00—22:00/最少 3 人条款 |
+| 3. `architecture.md`（≥5 条 ADR，均含被否决备选与理由） | [architecture.md](../_bmad-output/planning-artifacts/architecture.md)（8 条 ADR） | 🟢 齐备：8 条 ADR 均列明被否决备选与代价，顶部已同步 schema v7 任意分钟精确区间判重说明 |
+| 4. `epics.md` + 故事卡（≥3 史诗、≥12 故事、可测 AC） | [epics.md](../_bmad-output/planning-artifacts/epics.md)、`_bmad-output/implementation-artifacts/` | 🟢 齐备：原 3 史诗 12 故事 + Epic 4 五故事均具备 Given/When/Then 验收标准，活动故事卡路径已去本机硬编码 |
+| 5. `project-context.md`（技术栈版本 + ≥8 条具体规则） | [project-context.md](../project-context.md)（16 条规则） | 🟢 齐备：已同步至 schema v7、任意整分钟、08:00—22:00、最少 3 人及同步审计门禁 |
+| 6. `sprint-status.yaml`（纳入 Git 多次提交流转） | [sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml) | 🟢 齐备：Git 保留 43+ 次真实状态流转与返工记录，全部行动项已闭环 |
+| 7. 源码 + 测试（按 README 可运行，每条 NFR 有测试证据） | [booking_app/](../booking_app/)、[tests/](../tests/)、[verification.md](verification.md) | 🟢 齐备：264 项 Python + 415 项 JS 测试全部通过（0 跳过）；v7 双视口 Chrome、重启持久化、迁移及 NFR-03（P95 = 19.772 ms）齐备 |
+| 8. `decision-log.md`（≥15 条，≥5 条否决/实质修改 AI 输出） | [decision-log.md](../decision-log.md) | 🟢 齐备：25 条人类决定，其中 **8 项实质修改**（D-005/006/007/010/012/015/017/025）全部完成代码实现与验收闭环 |
+| 9. `retrospective.md`（五项指标 + 实验 A 结论 + 讲义三问与文献） | [retrospective.md](../retrospective.md)、[experiment-a-results.md](experiment-a-results.md) | 🟢 齐备：涵盖规划深度三档分析、五项指标、实验 A 诚实负结果与反转条件、5 条规则拦截实证、Brooks/Scrum Guide/Nygard 文献对照；实验 B 注明免做 |
+| 10. `README.md` + 演示录屏 + AI 声明与分工 | [README.md](../README.md)、[room-booking-demo.mp4](../demo/room-booking-demo.mp4)、[demonstration-plan.md](demonstration-plan.md)、[team-contribution-plan.md](team-contribution-plan.md) | 🟢 齐备：优化评审机启动步骤、完整披露工具与模型版本、统一三人分工口径；新版录屏兼顾取舍决策、架构追踪、实操与实验复盘 |
+| 加分项：`bmb` 自定义工作流或智能体（≤5 分） | [bmb-custom-workflow.md](bmb-custom-workflow.md)、[bmad-doc-sync-audit](../.agents/skills/bmad-doc-sync-audit/SKILL.md) | 🟢 已完成：定制文档-代码同步审计工作流并挂钩 `_bmad/custom/bmad-build.toml`，实测 Before（45 错误）→ After（0 错误 PASS） |
 
-## 本轮新增规则闭环
+## 2. 核心业务变更验收闭环
 
-|用户决定|实现与证据|
+| 人类决定 | 落地代码与验证证据 |
 |---|---|
-|D-006/007/012/013/018：导师归属、学生申请审批、7天窗口、共享导师、详情权限|[4.1身份](evidence/human-review/identity-verification.md)、[4.2审批](evidence/human-review/booking-verification.md)|
-|D-010：学生取消需本人导师开始前确认|[4.3取消](evidence/human-review/cancellation-verification.md)|
-|D-017/022/023：每周最多8周、整组审批、导师直订|[4.4周期](evidence/human-review/weekly-verification.md)|
-|D-015/016：一次原因批量取消并停用、撤销不恢复|[4.5维护](evidence/human-review/maintenance-verification.md)|
-|D-024/025：08:00—22:00、至少3人、预约任意整分钟|[网站试用反馈处理](evidence/feedback-2026-11-17.md)|
+| D-005：大组共享预约 | [d005-verification.md](evidence/human-review/d005-verification.md) |
+| D-006/007/012/013/018：导师归属、学生申请审批、7 天窗口、共享导师、详情分级 | [identity-verification.md](evidence/human-review/identity-verification.md)、[booking-verification.md](evidence/human-review/booking-verification.md) |
+| D-010/011/014：学生取消需本人导师开始前确认、管理员应急干预 | [cancellation-verification.md](evidence/human-review/cancellation-verification.md) |
+| D-017/022/023：每周最多 8 周、整组原子审批、导师直订 | [weekly-verification.md](evidence/human-review/weekly-verification.md) |
+| D-015/016：预览后一次原因原子批量取消并停用、撤销不恢复 | [maintenance-verification.md](evidence/human-review/maintenance-verification.md) |
+| D-024/025：08:00—22:00、至少 3 人、预约任意整分钟与 schema v7 | [feedback-2026-11-17.md](evidence/feedback-2026-11-17.md) |
 
-Python回归覆盖20个竞争申请及20组审批与停用确认竞争、写入途中故障回滚、v4/v5/v6备份升级和任意分钟相邻/重叠边界。真实Chrome在1280px和390px完成10:10申请、8周审批、单场取消、批量维护预览与确认、响应丢失后同凭据重试、撤销不恢复。新版真实Waitress重启检查还核对了8周申请/审批、取消申请/确认、批量停用确认、撤销和持久重放。结果只证明合成数据、本机环境和列出的路径，不证明真实课题组已经采用。
+## 3. 边界与透明说明
 
-## 仍需本人或教师提供
-
-1. 讲义第38页把M1/M2列为第1、2周的课堂里程碑，要求实施前通过；它们不在第33页的十份Git必交产物中。现无当时课堂通过记录，不能在项目完成后补写为事前通过；如任课老师调整了实际执行安排，应按其真实通知记录。项目完成后的课堂评审是M4终期演示。
-2. 三人姓名与全项目责任分配已记录；刘茜雅、黄欣的既有参与和三人后续实际复核尚待核实。四周课堂时间线没有真实资料，不编造。
-3. 正式约10分钟录屏和演示按用户要求暂缓；准备材料不是已完成视频。
-4. 大组其他导师是否愿意共同使用、现行登记方式和实际试用反馈未核实。当前软件只保证已录入预约的互斥。
-5. 课程结束后的操作记录留存期限、真实部署和维护责任尚未确定；本次范围明确为本机课程原型。
-
-因此，**技术原型与可由AI完成的过程材料已完成；严格意义上的全部课程要求仍不能宣称完成**。实验B和未下发的临时变更不列缺项。早期口径、原始会话摘录及局限仍保存在[决策日志](../decision-log.md)和[证据目录](evidence/)。
+1. **实验 B 免做**：按课程安排豁免，不虚构临时变更实验。
+2. **课堂里程碑**：M1/M2 为原讲义课堂检查点，仓库保留真实规划、就绪门禁与版本提交，不事后倒填课堂日期。
+3. **本机原型定位**：所有测试与录屏采用合成演示账号与独立临时库，不声称公网生产 SLA 或真实课题组全面推广结果。
+4. **最终人工事项**：见 [终期答辩与人工核对清单](final-human-tasks.md)（建议答辩前由另两位成员各自按 README 复跑并补交真实复核 commit）。

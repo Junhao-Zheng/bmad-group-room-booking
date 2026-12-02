@@ -1,30 +1,31 @@
 ---
 project_name: group-room-booking
 created: 2026-11-12
-updated: 2026-11-15
-status: approved-implemented-course-prototype
+updated: 2026-12-02
+status: approved-implemented-v7
+schema_version: 7
 source: _bmad-output/planning-artifacts/architecture.md
 ---
 
 # 实现上下文与必须遵守的规则
 
-2026-11-15规则修订依据U-38/U-39批准方案，描述Epic4当前实现必须持续遵守的合同。五个新增故事已完成本机技术验证；教师门禁和真实试用仍另行核对。旧规则版本与原实验A保持Git历史。
+本文档同步至 **schema v7（2026-11-17 网站试用反馈修复后现行版本）**，整合 U-38/U-39（Epic 4 导师审批、周期预约、批量停用）与 D-024/D-025（每日 08:00—22:00 开放、最少 3 人、预约任意整分钟）的全部现行工程约束。旧 v1/v6 基线与实验 A 封存版本保留于 Git 历史，不覆盖回写。
 
-读 [PRD](_bmad-output/planning-artifacts/PRD.md)、[架构](_bmad-output/planning-artifacts/architecture.md) 与 [spine](_bmad-output/planning-artifacts/architecture/architecture-group-room-booking-2026-11-12/ARCHITECTURE-SPINE.md) 后再实现。以下是具体规则，不替代上游协议。
+实现或修订前须同时阅读 [PRD](_bmad-output/planning-artifacts/PRD.md)、[架构](_bmad-output/planning-artifacts/architecture.md) 与 [Architecture Spine](_bmad-output/planning-artifacts/architecture/architecture-group-room-booking-2026-11-12/ARCHITECTURE-SPINE.md)。以下 16 条为不可猜出的具体实现规则：
 
-1. 固定 Python 3.12.14、Flask 3.1.3、Jinja2 3.1.6、Werkzeug 3.1.9、Waitress 3.0.2；当前 Python 链接 SQLite 3.53.1。生成真实依赖锁，运行证据记录实际版本；不把基线说成所有组件最新。（AD-1/8）
-2. 依赖方向 web→services→db，services→domain；domain 不依赖 Flask。页面和API共用服务，路由不写业务 SQL/commit；不接入云服务。（AD-1）
-3. 所有业务写 `BEGIN IMMEDIATE` 后读可变状态，业务、槽、审计同事务；任何异常回滚。每请求独立 SQLite 连接，foreign_keys=ON、busy_timeout=15000、synchronous=FULL；本地盘 WAL，不能用网络共享盘。（AD-3/8）
-4. 已确认预约/停用共用 reservations，occupancy_slots 主键 `(room_id,slot_start)`，每1800秒一槽。待审申请独立存储、零槽；批准才创建预约/槽；周期全部场次同事务成功。取消只删对应槽、保留历史；禁止 OR REPLACE/IGNORE 吞冲突。（AD-2/3，D-006/017/022）
-5. UTC整数秒存储、北京时间输入展示、统一Clock；写锁后一次取t。普通/周期首场满足 t<start<end<=t+7天，半点同日30分钟至4h；周期后续每7天同一时段最多8场，可超首场7天限制。停用独立保持30天，可跨日不限4h。不能从客户端取当前时间。（AD-2，D-007/008/009/017）
-6. 用户作用域持久意图，先按规范化payload重放成功申请/预约再新建校验；周数省略=1，改变周数是新内容。失败提交不留key，已成功待审申请批准冲突仍保留原key/记录；取消、开始后旧成功意图仍可重放。跨入口不能导致重复占用或跨用户泄漏。（AD-4）
-7. actor来自会话，写锁内复核身份及可信导师关系。学生申请/取消由本人导师处理，其他导师/admin不可代批；admin可全局查看与合法管理取消。完整详情学生本人、导师本人及自己学生、admin；共享日程仅白名单。导师本人/admin旧直订保留，学生不得旧API绕过。（AD-5/6/7，D-006/010/013/018/023）
-8. 口令 scrypt；cookie使用32字节安全随机token，DB只存SHA-256摘要；会话绝对8h；登录锁外验密码、锁内复核/消费临时会话并原子插入新会话；相同临时token仅一成功，失败不改cookie；退出短事务删除。认证只在commit后签发/清cookie。所有POST包括登录退出都检查精确APP_ORIGIN与CSRF，cookie HttpOnly/SameSite=Lax；HTTPS加Secure。（AD-5）
-9. 共享预约只返回房间、活动名、预约人显示名、所属导师显示名、起止及占用状态；不得发用途/人数/账号/审批取消原因后再隐藏。导师归属来自可信关系/历史快照，不猜历史未知值。模板转义、textContent，不用safe/innerHTML处理用户文本。（AD-6，D-012）
-10. 学生获批预约取消先申请、占用不变，本人导师必须t<start确认才释放；拒绝后允许重新申请、旧处理保留。导师/admin自己的预约t<start直取消，admin管理取消/撤销停用t<end且必须原因。先授权/原因校验再幂等，重复不改首事实；管理取消须同步终结待确认请求。冻结实验A不能重写。（AD-7，D-010/014）
-11. 降容量保护所有未结束有效预约含进行中，待审申请不阻挡、批准重验。维修先预览具体冲突、一次原因与显式确认；确认时集合或条件变化需重预览，不能静默扩大取消；与有效停用冲突仍拒绝。批量取消、终结取消请求、停用、槽及各审计全成全败，撤销不恢复旧预约。（AD-3/7，D-015/016）
-12. 命令负责审计，writer(conn,event)只用当前事务conn INSERT，不开连接/管理事务/再次审计。每个真实对象转换一事件，一次批准/批量命令可多个事件但全原子；重放/无变化0事件。旧快照仍可读取、不重写历史；不写凭据/完整请求头。课程期间全部保留。（AD-7，D-021）
-13. v2精确DTO/状态/API由各批准故事实施合同及对应夹具共同维护；旧架构v1键集合不覆盖新版合同。services只返回领域数据，web包装一层ok/data，不能直接序列化DB行。ID 1至2**63-1，鉴权优先，类型/范围错误400；人数拒bool/float/string，文本strip且安全，500无SQL/堆栈。历史DTO版本兼容须测试。（AD-1/6）
-14. 测试使用可注入Clock与审计writer，但生产无HTTP测试后门。并发/重启用文件DB、独立连接与最终存储断言，不能只断言HTTP；保留全部性能样本；1000仅是验收负载，不能当作数据保留/创建上限；当前列表不分页。（AD-8，NFR-01—04）
-15. Waitress默认只监听127.0.0.1:8000、8线程，关debug/reloader。备份用SQLite backup API，停服恢复后清会话；instance/真实凭证/备份不入Git。（AD-8）
-16. 每个故事引用FR/NFR和ADR，记录真实状态变化与测试证据。AI技术备选否决不能冒充人类否决；实验B免做，实验A先登记隔离协议；AI review不能冒充教师M1/M2。（课程C-02—08）
+1. **固定运行时与依赖锁**：Python 3.12.14、Flask 3.1.3、Jinja2 3.1.6、Werkzeug 3.1.9、Waitress 3.0.2；当前链接 SQLite 3.53.1（启动强校验 SQLite ≥ 3.51.3 及 `Asia/Shanghai` 时区数据）。使用 `uv.lock` 锁定依赖，运行证据记录实际版本。（AD-1/8）
+2. **严格分层依赖方向**：`web → services → db`、`services → domain`；`domain` 不依赖 Flask。HTML 页面与 JSON API 共用服务层，路由层不写业务 SQL 或 `COMMIT`；不接入外部云服务。（AD-1）
+3. **写事务串行与连接约束**：所有业务写操作均在 `BEGIN IMMEDIATE` 取锁后再读取可变状态，业务表、辅助槽与审计事件同事务提交，任何异常全量回滚。每请求独立 SQLite 连接，显式设置 `foreign_keys=ON`、`busy_timeout=15000`、`synchronous=FULL`；本地磁盘 WAL 模式，禁止网络共享盘。（AD-3/8）
+4. **schema v7 精确区间互斥与申请分离**：已确认预约与维修停用共用 `reservations` 表（`schema v7`）；写事务内按**精确半开区间 `[start_at, end_at)`** 判重，可用性查询亦直接基于预约与停用区间判断。`occupancy_slots` 仅保存完全落在时段内的完整 1800 秒辅助记录，不再作为可用性或任意分钟冲突的判定依据。学生待审申请独立存于 `applications` 表且零占用，批准时同事务原子生成预约（周期预约全部场次同成同败）；取消仅标记终态并释放对应辅助槽，保留历史，禁止 `OR REPLACE`/`OR IGNORE` 吞冲突。（AD-2/3，D-006/017/022/025）
+5. **时间精度、开放窗口与人数下限**：UTC 整数秒存储、北京时间（`Asia/Shanghai`）输入展示、统一注入 `Clock`，写锁后单次取 `t`，禁止从客户端读取当前时间。普通预约与周期首场须满足 `t < start < end ≤ t + 7天`，每日开放时段为 **08:00—22:00**，人数 **至少 3 人** 且不超过会议室容量；预约起止支持 **任意整分钟**（`start_at % 60 = 0`、`end_at % 60 = 0`），同一北京时间自然日内 30 分钟至 4 小时（拒绝次日 00:00）。周期后续按每 7 天同一时段延续，最多 8 场（可超出首场 7 天窗口）。维修停用保持未来 30 天窗口、半小时刻度、可跨日且不限 4 小时。（AD-2，D-007/008/017/024/025）
+6. **用户作用域持久提交意图**：先按 `(user_id, intent_key)` 与规范化 payload 重放已成功申请/预约，再执行新建校验；周期周数省略等价于 1，改变周数视为新内容（冲突返回 409）。失败提交不占 key；已成功待审申请批准冲突仍保留原 key 与申请；取消、开始或降容量后旧成功意图仍可重放。跨入口不得导致重复占用或跨用户泄漏。（AD-4）
+7. **服务端身份与可信导师关系授权**：`actor` 仅由服务端会话产生，写锁内复核身份、有效期及 `users.supervisor_id` 可信关系（数据库触发器强制约束）。学生申请与取消申请仅由本人导师审批/确认，其他导师与 `admin` 均不可代批；`admin` 可全局查看并说明原因合法管理取消。完整详情仅对学生本人、其所属导师及 `admin` 开放；共享日程严格遵循白名单。导师与 `admin` 保留直订，学生不得调用旧直订/直取消 API 绕过审批。（AD-5/6/7，D-006/010/013/018/023）
+8. **认证、会话轮换与 CSRF/Origin 防护**：口令使用 `scrypt:32768:8:1`；cookie 存 32 字节安全随机 token，数据库只存 SHA-256 摘要；会话绝对有效期 8 小时且不续期。登录在写锁外验口令、写锁内原子消费预认证临时会话并插入新会话；同一临时 token 并发登录最多一成功，失败不覆盖已有 cookie；退出短事务删除。仅在 `COMMIT` 后签发/清除 cookie。所有 POST（含登录与退出）均强校验精确 `APP_ORIGIN` 与恒定时间比较的 CSRF token；cookie 设 `HttpOnly`/`SameSite=Lax`，HTTPS 下强制 `Secure`。（AD-5）
+9. **共享日程白名单与纯文本安全渲染**：共享预约仅返回房间、活动名、预约人显示名、所属导师显示名、起止及占用状态；严禁向非授权浏览器下发用途、人数、账号名或审批/取消原因后再由前端隐藏。导师归属取自可信关系或历史快照，历史未知归属明确标注而不猜测。模板自动转义、前端一律 `textContent`，禁止用 `safe`/`innerHTML` 渲染用户文本。（AD-6，D-012）
+10. **取消审批与管理干预终态**：学生对已批准预约提出取消后仍占房，须本人导师在 `t < start` 前确认才释放；拒绝后可重新申请且保留旧记录。导师/`admin` 自己的预约可在 `t < start` 直取消；`admin` 管理取消与撤销停用须 `t < end` 且提供 1—500 字符原因。先验授权与原因再做幂等返回，重复操作不改写首次事实；管理取消同步终结关联待确认取消请求。冻结实验 A 不得改写。（AD-7，D-010/014）
+11. **容量保护与批量维修停用原子性**：降容量保护所有未结束有效预约（含进行中），待审申请不阻挡但批准时重验最新容量。维修停用采用“预览受影响预约 → 一次填写原因并显式确认 → 同事务批量取消冲突预约、终结待取消请求、建停用并写全部审计”；若预览后受影响集合或条件变化须强制重预览，禁止静默扩大取消；与已有有效停用冲突仍拒绝。撤销停用绝不自动恢复旧预约。（AD-3/7，D-015/016）
+12. **同事务唯一审计写入**：命令层负责构造事件，唯一写入点 `audit_writer(conn, event)` 仅在当前业务事务连接执行 `INSERT`，不得另开连接、管理事务或二次审计。每个真实对象状态转换对应一条事件，批处理内多事件与业务全成全败；重放或无变化操作写 0 条审计。旧快照保持可读不重写；严禁写入凭据或完整请求头；课程期间保留全部历史。（AD-7，D-021）
+13. **严格 DTO 契约与输入错误码**：`services` 仅返回领域数据结构，`web` 统一包装一层 `{"ok": true, "data": ...}`，禁止直接序列化数据库行。所有 ID 校验 `1 ≤ id ≤ 2^63 - 1`；先鉴权再做参数校验，类型/范围错误统一 400（人数拒 bool/float/string，文本 `strip` 并拒 NUL 及非法 UTF-8），500 对外不暴露 SQL 或堆栈；历史 DTO 兼容须有回归测试。（AD-1/6）
+14. **可复现真实验证与测试隔离**：测试允许通过 `TESTING=True` 注入 `Clock` 与失败 `AUDIT_WRITER`，但生产无任何 HTTP 测试后门。并发、性能与重启验证须基于独立文件库、独立连接与最终数据库状态断言，不能仅断言 HTTP 状态码；保留全部性能样本；1,000 条预约为 NFR-03 验收负载而非存储上限。（AD-8，NFR-01—04）
+15. **本地运行与一致备份边界**：Waitress 默认仅绑定 `127.0.0.1:8000`、8 线程，关闭 debug/reloader。备份通过 SQLite 官方 backup API 执行，恢复须停服并清空 sessions；`instance/`、真实口令与备份文件不提交 Git。（AD-8）
+16. **双向追溯与变更后文档同步门禁**：每个故事与变更须关联 FR/NFR/ADR 并留存版本化状态与测试证据；技术备选否决与人类业务否决严格区分；实验 B 按课程安排免做，实验 A 保持冻结基线。每次代码或规则变更完成后，须运行自定义 BMAD 工作流 `bmad-doc-sync-audit`（`.venv/bin/python -m scripts.audit_doc_sync --project-root .`）确保文档与代码零漂移。（课程 C-02—08，`_bmad/custom/bmad-build.toml`）

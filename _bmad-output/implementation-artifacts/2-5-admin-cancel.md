@@ -9,11 +9,11 @@ experiment_baseline_commit: b0ce58a9b66144db5a4b15f61376132fa3f210e4
 story_key: 2-5-admin-cancel
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/docs/experiments/frozen-inputs/X/EXPERIMENT-INPUT.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-2-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/PRD.md
+  - docs/experiments/frozen-inputs/X/EXPERIMENT-INPUT.md
+  - _bmad-output/implementation-artifacts/epic-2-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/planning-artifacts/PRD.md
 ---
 
 # Story 2.5 — 管理员说明原因干预未结束预约

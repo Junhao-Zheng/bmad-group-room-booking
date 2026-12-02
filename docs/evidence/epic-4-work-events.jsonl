@@ -9,3 +9,4 @@
 {"recorded_at_utc": "2026-11-15T14:07:11+00:00", "event": "implementation_dispatch_observed", "story": "4-3-supervised-cancellation", "agent": "implement_cancellation", "note": "登记时间，非推定启动时间"}
 {"recorded_at_utc": "2026-11-15T14:39:05+00:00", "event": "story_accepted", "story": "4-3-supervised-cancellation", "commit": "597a091", "python_tests": 247, "js_suite": "all existing files pass", "first_review_pass": false}
 {"recorded_at_utc": "2026-11-15T14:39:05+00:00", "event": "story_accepted", "story": "4-4-weekly-applications", "python_tests": 254, "js_suite": "all existing files pass", "browser_viewports": [1280,390], "first_review_pass": false}
+{"recorded_at_utc": "2026-11-15T15:10:00+00:00", "event": "story_accepted", "story": "4-5-batch-maintenance", "commit": "335de33", "verification": "docs/evidence/human-review/maintenance-verification.md", "first_review_pass": false, "note": "补录自既定验收提交 335de33，时间按提交归档标注，不伪造细粒度派发时刻"}

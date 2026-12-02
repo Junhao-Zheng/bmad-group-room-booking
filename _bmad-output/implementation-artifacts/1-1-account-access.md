@@ -8,9 +8,9 @@ baseline_commit: 837f30b48199ede90c4bfbb970080361db051070
 story_key: 1-1-account-access
 review_loop_iteration: 0
 context:
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/implementation-artifacts/epic-1-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/project-context.md
-  - /Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking/_bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/implementation-artifacts/epic-1-context.md
+  - project-context.md
+  - _bmad-output/planning-artifacts/architecture.md
 ---
 
 # Story 1.1 — 使用预置账号安全登录和退出
@@ -25,7 +25,7 @@ context:
 
 ## Boundaries & Constraints
 
-**Always:** 使用上述context固定契约；全部实现位于 `/Users/mima0000/Documents/Codex/2026-11-12/bmad-b/outputs/group-room-booking`。业务事实和时间/权限规则来自上游。仅使用合成演示数据；保留现有文件及用户改动。
+**Always:** 使用上述context固定契约；全部实现位于 `.`。业务事实和时间/权限规则来自上游。仅使用合成演示数据；保留现有文件及用户改动。
 
 **Never:** 不提前实现后续管理取消/撤销实验目标，不操作远端或提交Git；不得把AI测试记作人工/教师验收。
 

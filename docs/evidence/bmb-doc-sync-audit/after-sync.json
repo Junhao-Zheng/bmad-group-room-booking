@@ -1,0 +1,12 @@
+{
+  "workflow": "bmad-doc-sync-audit",
+  "audited_at_utc": "2026-12-02T04:28:06.796304+00:00",
+  "gate": "PASS",
+  "summary": {
+    "total_findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "by_check": {}
+  },
+  "findings": []
+}
