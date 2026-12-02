@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}会议室管理 · 课题组活动与会议室预约{% endblock %}
+{% block title %}会议室管理 · 课题组会议室预约系统{% endblock %}
 {% block content %}
 <script src="{{ url_for('static', filename='rooms.js') }}" defer></script>
 <script src="{{ url_for('static', filename='blocks.js') }}" defer></script>
 <script src="{{ url_for('static', filename='batch_maintenance.js') }}" defer></script>
 <script src="{{ url_for('static', filename='audit.js') }}" defer></script>
 <section class="page-intro">
-  <p class="eyebrow">管理员</p><h1>会议室管理</h1>
+  <h1>会议室管理</h1>
   <p class="muted">维护名称、地点及容量。降低容量须满足所有未结束有效预约的人数，包含进行中预约。</p>
   <p id="auth-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
   <a id="relogin-link" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>

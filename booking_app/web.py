@@ -61,19 +61,34 @@ def login_page():
 def home():
     session = auth.require_session(token())
     actor = auth.Actor(session["user_id"], session["display_name"], session["role"], session["token_hash"])
-    return render_template("home.html", user=auth.current_user(session), rooms=services.list_rooms(actor))
+    return render_template(
+        "home.html",
+        user=auth.current_user(session),
+        watermark=auth.watermark_label(session),
+        rooms=services.list_rooms(actor),
+    )
 
 
 @bp.get("/my")
 def my_page():
-    return render_template("my.html", user=auth.current_user(auth.require_session(token())))
+    session = auth.require_session(token())
+    return render_template(
+        "my.html",
+        user=auth.current_user(session),
+        watermark=auth.watermark_label(session),
+    )
 
 
 @bp.get("/admin")
 def admin_page():
     session = auth.require_session(token())
     actor = services.require_admin(auth.actor_for_token(token()))
-    return render_template("admin.html", user=auth.current_user(session), rooms=services.list_rooms(actor, admin_only=True))
+    return render_template(
+        "admin.html",
+        user=auth.current_user(session),
+        watermark=auth.watermark_label(session),
+        rooms=services.list_rooms(actor, admin_only=True),
+    )
 
 
 @bp.post("/api/admin/rooms")
@@ -297,7 +312,12 @@ def install_handlers(app):
 
 @bp.get("/applications")
 def applications_page():
-    return render_template("applications.html",user=auth.current_user(auth.require_session(token())))
+    session = auth.require_session(token())
+    return render_template(
+        "applications.html",
+        user=auth.current_user(session),
+        watermark=auth.watermark_label(session),
+    )
 
 
 @bp.route("/api/applications", methods=["GET", "POST"])

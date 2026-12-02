@@ -77,6 +77,17 @@ def current_user(session) -> dict:
             "role": session["role"], "csrf_token": session["csrf_token"]}
 
 
+ROLE_LABELS = {"admin": "管理员", "teacher": "导师", "member": "学生"}
+
+
+def watermark_label(session) -> str:
+    if not session or session["user_id"] is None:
+        return ""
+    display_name = session["display_name"] or ""
+    role_label = ROLE_LABELS.get(session["role"], "")
+    return f"{display_name} · {role_label}" if role_label else display_name
+
+
 def actor_for_token(token: str | None) -> Actor:
     row = require_session(token)
     return Actor(row["user_id"], row["display_name"], row["role"], row["token_hash"])

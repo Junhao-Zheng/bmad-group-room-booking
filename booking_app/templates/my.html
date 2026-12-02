@@ -1,12 +1,10 @@
 {% extends "base.html" %}
-{% block title %}已生效预约 · 课题组活动与会议室预约{% endblock %}
+{% block title %}已生效预约 · 课题组会议室预约系统{% endblock %}
 {% block content %}
 <script src="{{ url_for('static', filename='history.js') }}" defer></script>
 <section class="page-intro">
-  <p class="eyebrow">个人安排</p>
   <h1>已生效预约</h1>
-  <p><a href="{{ url_for('web.applications_page') }}">查看待批准和已处理的申请</a> · 本页只显示已经生效的预约。</p>
-  <p class="muted">查看自己的活动与完整详情。按开始时间倒序排列，时间均为北京时间。</p>
+  <p class="muted"><a href="{{ url_for('web.applications_page') }}">查看待批准和已处理的申请</a> · 本页只显示已经生效的预约，按开始时间倒序排列（北京时间）。</p>
   <p id="auth-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
   <a id="relogin-link" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>
 </section>
@@ -14,17 +12,25 @@
   <section class="card history-panel" aria-labelledby="history-title">
     <h2 id="history-title">预约记录（含已取消）</h2>
     <form id="history-form">
-      <label for="history-status">预约状态</label>
-      <select id="history-status" name="status" aria-describedby="history-status-error">
-        <option value="">全部状态</option>
-        <option value="pending">待开始</option>
-        <option value="in_progress">进行中</option>
-        <option value="ended">已结束</option>
-        <option value="cancelled">已取消</option>
-      </select>
-      <p id="history-status-error" class="field-error"></p>
-      <label for="history-room">会议室</label><select id="history-room"><option value="">全部会议室</option></select>
-      <label for="history-date">日期</label><input id="history-date" type="date">
+      <div class="form-field">
+        <label for="history-status">预约状态</label>
+        <select id="history-status" name="status" aria-describedby="history-status-error">
+          <option value="">全部状态</option>
+          <option value="pending">待开始</option>
+          <option value="in_progress">进行中</option>
+          <option value="ended">已结束</option>
+          <option value="cancelled">已取消</option>
+        </select>
+        <p id="history-status-error" class="field-error"></p>
+      </div>
+      <div class="form-field">
+        <label for="history-room">会议室</label>
+        <select id="history-room"><option value="">全部会议室</option></select>
+      </div>
+      <div class="form-field">
+        <label for="history-date">日期</label>
+        <input id="history-date" type="date">
+      </div>
       <button class="button-primary" type="submit">查看预约</button>
     </form>
     <p id="history-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
@@ -40,7 +46,7 @@
     <button id="detail-retry" class="button-secondary" type="button" hidden>重试查看详情</button>
     <form id="cancel-form" hidden>
       <p id="cancel-explanation">仅可处理本人尚未开始的预约。学生提交取消申请后仍占用会议室，须由本人导师在开始前确认。</p>
-      <label for="cancel-confirm"><input id="cancel-confirm" name="confirmed" type="checkbox" required>我确认取消上方这条预约</label>
+      <label class="room-confirm-label" for="cancel-confirm"><input id="cancel-confirm" name="confirmed" type="checkbox" required>我确认取消上方这条预约</label>
       <button id="cancel-submit" class="button-secondary" type="submit">提交取消申请</button>
     </form>
     <p id="cancel-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>

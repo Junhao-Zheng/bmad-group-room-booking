@@ -1,16 +1,14 @@
 {% extends "base.html" %}
-{% block title %}会议室与共享日程 · 课题组活动与会议室预约{% endblock %}
+{% block title %}会议室与共享日程 · 课题组会议室预约系统{% endblock %}
 {% block content %}
 <div class="page-intro">
-  <p class="eyebrow">课题组空间 · 合成演示数据</p>
   <h1>会议室与共享日程</h1>
-  <p class="muted">查看会议室与指定日期的占用，安排下一次讨论。所有时间均为北京时间。</p>
+  <p class="muted">查询可用会议室、提交预约申请并查看每日占用安排，所有时间均为北京时间。</p>
   <p id="auth-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
   <a id="relogin-link" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>
 </div>
 <section class="card availability-panel" aria-labelledby="availability-title">
-  <p class="section-label">可用会议室</p>
-  <h2 id="availability-title">按时段和人数找房间</h2>
+  <h2 id="availability-title">查询可用会议室</h2>
   <p class="muted" id="availability-hint">北京时间 08:00—22:00 开放，至少 3 人。可按任意整分钟选择未来 7 天内、同一天的 30 分钟至 4 小时时段。查询不锁定资源。</p>
   <noscript><p class="notice">查询可用会议室需要启用 JavaScript；会议室目录仍可阅读。</p></noscript>
   <form id="availability-form" action="{{ url_for('web.availability_api') }}" method="get" aria-describedby="availability-hint" novalidate>
@@ -41,11 +39,10 @@
   </div>
 </section>
 <section id="booking-panel" class="card booking-panel" aria-labelledby="booking-title" hidden>
-  <p class="section-label">{{ '提交申请' if user.role == 'member' else '新建预约' }}</p>
-  <h2 id="booking-title">填写活动信息</h2>
+  <h2 id="booking-title">{{ '提交预约申请' if user.role == 'member' else '填写预约信息' }}</h2>
   {% if user.role == 'member' %}<p class="notice">学生提交申请后尚未占用会议室，仅本人导师批准后生效。请到“申请记录”查看进度。</p>{% endif %}
   <p id="booking-conditions" class="notice"></p>
-  <p class="muted">时段与人数沿用查询结果。{% if user.role == 'member' %}提交后请在“申请记录”查看结果；导师批准前不占用会议室。{% else %}提交后请在“我的预约”查看结果。{% endif %}</p>
+  <p class="muted">时段与人数沿用查询结果。{% if user.role == 'member' %}提交后请在“申请记录”查看结果；导师批准前不占用会议室。{% else %}提交后请在“已生效预约”查看结果。{% endif %}</p>
   <form id="booking-form" data-application="{{ 'true' if user.role == 'member' else 'false' }}" action="{{ url_for('web.applications_api' if user.role == 'member' else 'web.create_booking_api') }}" method="post" novalidate>
     <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
     <div class="form-field">
@@ -68,16 +65,17 @@
       <p class="field-hint">每周同一时段；首场须在未来 7 天内。整组仅在全部时段空闲时生效。</p>
     </div>
     <ol id="booking-dates" class="history-items" aria-label="连续预约日期"></ol>
-    <button class="button-primary" type="submit" disabled>{{ '提交申请' if user.role == 'member' else '确认预约' }}</button>
-    <button id="booking-new" class="button-secondary" type="button">{{ '开始新申请' if user.role == 'member' else '开始新预约' }}</button>
+    <div class="form-actions">
+      <button class="button-primary" type="submit" disabled>{{ '提交申请' if user.role == 'member' else '确认预约' }}</button>
+      <button id="booking-new" class="button-secondary" type="button">{{ '开始新申请' if user.role == 'member' else '开始新预约' }}</button>
+    </div>
   </form>
   <p id="booking-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
   <a id="booking-relogin" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>
 </section>
 <div class="schedule-layout">
   <section class="card room-directory" aria-labelledby="rooms-title">
-    <p class="section-label">会议室目录</p>
-    <h2 id="rooms-title">选择讨论空间</h2>
+    <h2 id="rooms-title">会议室列表</h2>
     <p class="muted">共 {{ rooms.total }} 间会议室</p>
     {% if rooms.total %}
     <ul class="room-list">
@@ -90,8 +88,7 @@
     {% endif %}
   </section>
   <section class="card schedule-panel" aria-labelledby="schedule-title">
-    <p class="section-label">共享日程</p>
-    <h2 id="schedule-title">查看一天的安排</h2>
+    <h2 id="schedule-title">每日日程安排</h2>
     <noscript><p class="notice">查询日程需要启用 JavaScript 才能提交条件和显示结果；会议室目录仍可阅读。</p></noscript>
     <form id="schedule-form" action="{{ url_for('web.schedule_api') }}" method="get" novalidate>
       <div class="form-field">
