@@ -1,0 +1,291 @@
+{
+  "workflow": "bmad-doc-sync-audit",
+  "audited_at_utc": "2026-12-02T04:06:11.180834+00:00",
+  "gate": "FAIL",
+  "summary": {
+    "total_findings": 45,
+    "errors": 45,
+    "warnings": 0,
+    "by_check": {
+      "schema_sync": 6,
+      "decision_log": 2,
+      "retrospective": 7,
+      "traceability": 2,
+      "sprint_status": 2,
+      "markdown_links": 10,
+      "portable_paths": 16
+    }
+  },
+  "findings": [
+    {
+      "check": "schema_sync",
+      "severity": "error",
+      "file": "project-context.md",
+      "message": "project-context.md 未注明当前 schema v7。"
+    },
+    {
+      "check": "schema_sync",
+      "severity": "error",
+      "file": "project-context.md",
+      "message": "project-context.md 规则滞后（命中 `每1800秒一槽`）：仍将预约冲突机制描述为 1800 秒固定槽，未同步 v7 精确半开区间判重。"
+    },
+    {
+      "check": "schema_sync",
+      "severity": "error",
+      "file": "project-context.md",
+      "message": "project-context.md 规则滞后（命中 `半点同日30分钟至4h`）：仍将预约粒度写死为半点，未同步 D-025 任意整分钟规则。"
+    },
+    {
+      "check": "schema_sync",
+      "severity": "error",
+      "file": "project-context.md",
+      "message": "project-context.md 缺少当前代码已生效的业务约束：开放时间 08:00—22:00。"
+    },
+    {
+      "check": "schema_sync",
+      "severity": "error",
+      "file": "project-context.md",
+      "message": "project-context.md 缺少当前代码已生效的业务约束：最少人数 3 人。"
+    },
+    {
+      "check": "schema_sync",
+      "severity": "error",
+      "file": "project-context.md",
+      "message": "project-context.md 缺少当前代码已生效的业务约束：任意整分钟预约。"
+    },
+    {
+      "check": "decision_log",
+      "severity": "error",
+      "file": "decision-log.md",
+      "message": "顶部导语宣称 23 条记录，但正文实际有 25 条（D-001 至 D-025）。"
+    },
+    {
+      "check": "decision_log",
+      "severity": "error",
+      "file": "decision-log.md",
+      "message": "仍有 15 条已交付决策的标题残留“待实现/待验证”标记：D-006, D-007, D-010, D-011, D-012, D-013, D-014, D-015, D-016, D-017, D-018, D-020, D-021, D-022, D-023。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "retrospective.md 正文仍包含过时表述“尚待实施”，与 Epic 4 及 v7 已完成交付矛盾。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "缺少讲义第 12 页要求的 BMAD 三档规划深度选择与理由。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "缺少讲义第 29 页要求回答的“规划净收益在什么条件下反转”（故事数/人数/熟悉度/变更频率）。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "建议补充讲义第 40 页推荐引用的 Brooks (1986) 文献对照。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "建议补充讲义第 40 页推荐引用的 Scrum Guide 文献对照。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "建议补充讲义第 40 页推荐引用的 Nygard (2011) ADR 文献对照。"
+    },
+    {
+      "check": "retrospective",
+      "severity": "error",
+      "file": "retrospective.md",
+      "message": "未记录自定义工作流（bmb 加分项）的动机与实测效果。"
+    },
+    {
+      "check": "traceability",
+      "severity": "error",
+      "file": "docs/traceability.md",
+      "message": "docs/traceability.md 未补充 2026-11-17 网站试用反馈改动（D-024/D-025，schema v7）的追踪映射。"
+    },
+    {
+      "check": "traceability",
+      "severity": "error",
+      "file": "docs/traceability.md",
+      "message": "docs/traceability.md 中的 NFR-03 追踪入口未指向最新 v7 性能证据。"
+    },
+    {
+      "check": "sprint_status",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/sprint-status.yaml",
+      "message": "sprint-status.yaml 中存在已收口史诗仍处于 status: open 的行动项。"
+    },
+    {
+      "check": "sprint_status",
+      "severity": "error",
+      "file": "docs/evidence/epic-4-work-events.jsonl",
+      "message": "epic-4-work-events.jsonl 缺少故事 4-5-batch-maintenance 的验收事件记录。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/briefs/brief-group-room-booking-2026-11-12/brief.md",
+      "message": "相对链接失效：`../../docs/evidence/user-inputs.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/briefs/brief-group-room-booking-2026-11-12/brief.md",
+      "message": "相对链接失效：`briefs/brief-group-room-booking-2026-11-12/addendum.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/briefs/brief-group-room-booking-2026-11-12/brief.md",
+      "message": "相对链接失效：`../../decision-log.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`../../docs/verification.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`product-brief.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`briefs/brief-group-room-booking-2026-11-12/addendum.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`../../docs/course-scope.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`../../decision-log.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`../../docs/evidence/user-inputs.md`。"
+    },
+    {
+      "check": "markdown_links",
+      "severity": "error",
+      "file": "_bmad-output/planning-artifacts/prds/prd-group-room-booking-2026-11-12/prd.md",
+      "message": "相对链接失效：`prds/prd-group-room-booking-2026-11-12/`。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/1-1-account-access.md",
+      "message": "包含 4 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/1-2-room-schedule.md",
+      "message": "包含 4 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/1-3-availability.md",
+      "message": "包含 5 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/2-1-create-booking.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/2-2-replay-intent.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/2-3-personal-history.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/2-4-member-cancel.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/2-5-admin-cancel.md",
+      "message": "包含 5 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/3-1-room-management.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/3-2-maintenance-block.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/3-3-revoke-block.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/3-4-audit-and-restart.md",
+      "message": "包含 3 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/epic-1-followup.md",
+      "message": "包含 2 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "_bmad-output/implementation-artifacts/epic-3-followup.md",
+      "message": "包含 2 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "docs/course-scope.md",
+      "message": "包含 1 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    },
+    {
+      "check": "portable_paths",
+      "severity": "error",
+      "file": "docs/next-session-prd.md",
+      "message": "包含 1 处不可移植的本机绝对路径（例如 `/Users/mima0000/...`）。"
+    }
+  ]
+}

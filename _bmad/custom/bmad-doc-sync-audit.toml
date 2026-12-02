@@ -1,0 +1,13 @@
+# Team customization override for custom workflow bmad-doc-sync-audit.
+# Committed to the repository so every developer and agent enforces v7 doc-code sync.
+
+[workflow]
+
+persistent_facts = [
+  "Project group-room-booking runs schema v7 with arbitrary-minute precision, 08:00-22:00 opening window, and minimum 3 attendees.",
+  "Experiment B is exempted per course arrangement; never fabricate teacher-injected changes."
+]
+
+strict_portable_paths = true
+fail_on_error = true
+on_complete = "Record before/after JSON reports in docs/evidence/bmb-doc-sync-audit/ whenever a code or rule change updates living BMAD documents."

@@ -1,0 +1,11 @@
+# Team customization override for bmad-build.
+# Hooks the custom bmad-doc-sync-audit gate into every build completion so code changes never leave BMAD planning/process docs stale.
+
+[workflow]
+
+persistent_facts = [
+  "file:{project-root}/project-context.md",
+  "Any change to schema, time rules, authorization, or user decisions must be synced back to project-context.md, decision-log.md, docs/traceability.md, and sprint-status.yaml before closing the story."
+]
+
+on_complete = "Run `.venv/bin/python -m scripts.audit_doc_sync --project-root .` (skill: bmad-doc-sync-audit) and resolve all error-level doc-code drift before marking final delivery ready."

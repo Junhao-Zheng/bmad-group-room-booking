@@ -1,0 +1,21 @@
+# Default customization surface for bmad-doc-sync-audit (custom BMad Builder workflow).
+# Override team policies in _bmad/custom/bmad-doc-sync-audit.toml.
+
+[workflow]
+
+activation_steps_prepend = []
+
+activation_steps_append = []
+
+persistent_facts = [
+  "Never modify frozen Experiment A originals or rewrite historical SHA-256 verification evidence.",
+  "Always reconcile live code schema and business rules before declaring a story or release ready."
+]
+
+# Required active documents scanned for links and portability.
+strict_portable_paths = true
+
+# Fail gate if any error-level drift is detected.
+fail_on_error = true
+
+on_complete = ""
