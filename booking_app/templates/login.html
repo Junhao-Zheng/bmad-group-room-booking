@@ -1,29 +1,32 @@
 {% extends "base.html" %}
 {% block title %}登录 · 课题组会议室预约系统{% endblock %}
 {% block content %}
-<div class="login-shell">
+<div class="login-grid">
+  <section class="login-poster" aria-label="系统标识">
+    <h1 class="login-poster-title">课题组<br>会议室预约</h1>
+  </section>
   <section class="card login-card" aria-labelledby="login-title">
-    <h1 id="login-title" class="login-heading">账号登录</h1>
-    <p class="muted">请使用预置演示账号登录（每日 08:00—22:00 开放预约）。</p>
+    <h2 id="login-title" class="login-heading">登录预约系统</h2>
+    <p class="muted">请使用部署者提供的演示账号和密码。</p>
     {% if request.args.get('expired') == '1' %}<p class="notice" role="status">请重新登录后继续访问。</p>{% endif %}
     {% if request.args.get('logged_out') == '1' %}<p class="notice" role="status">已退出登录，当前会话已失效。</p>{% endif %}
     <form id="login-form" action="{{ url_for('web.login_api') }}" method="post" novalidate>
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <div class="form-field">
         <label for="username">账号</label>
-        <input id="username" name="username" autocomplete="username" required aria-describedby="username-error" spellcheck="false" autocapitalize="none">
+        <input id="username" name="username" autocomplete="username" placeholder="请输入账号" required aria-describedby="username-error" spellcheck="false" autocapitalize="none">
         <p id="username-error" class="field-error"></p>
       </div>
       <div class="form-field">
         <label for="password">密码</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error">
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required aria-describedby="password-error">
         <p id="password-error" class="field-error"></p>
       </div>
       <p id="auth-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
       <a id="relogin-link" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新打开登录页</a>
       <button type="submit" class="button-primary">登 录</button>
     </form>
-    <p class="session-note">会话有效期为 8 小时，使用结束后请主动退出。</p>
+    <p class="session-note">登录有效期为 8 小时，使用结束后请主动退出。</p>
     <noscript><p class="notice">此交互页面需要启用 JavaScript 才能完成登录与反馈。</p></noscript>
   </section>
 </div>

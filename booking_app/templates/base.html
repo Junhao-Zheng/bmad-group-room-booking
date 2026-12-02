@@ -14,39 +14,34 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <div class="header-content">
-      <div class="header-left">
-        <a class="brand" href="{{ url_for('web.home') }}">
-          <span class="brand-accent" aria-hidden="true"></span>
-          <span>课题组会议室预约系统</span>
-        </a>
-        {% if user %}
-        <nav class="primary-nav" aria-label="主要导航">
-          <a href="{{ url_for('web.home') }}"{% if request.endpoint == 'web.home' %} aria-current="page"{% endif %}>预约</a>
-          <a href="{{ url_for('web.my_page') }}"{% if request.endpoint == 'web.my_page' %} aria-current="page"{% endif %}>已生效预约</a>
-          <a href="{{ url_for('web.applications_page') }}"{% if request.endpoint == 'web.applications_page' %} aria-current="page"{% endif %}>{{ '申请记录' if user.role == 'member' else '申请与审批' }}</a>
-          {% if user.role == 'admin' %}<a href="{{ url_for('web.admin_page') }}"{% if request.endpoint == 'web.admin_page' %} aria-current="page"{% endif %}>管理</a>{% endif %}
-        </nav>
-        {% endif %}
-      </div>
-      <div class="header-right">
-        {% if user %}
-        <div class="account">
-          <span class="account-name">{{ user.display_name }}</span>
-          <span class="role">{{ {'admin': '管理员', 'teacher': '导师', 'member': '学生'}[user.role] }}</span>
-          <form id="logout-form" action="{{ url_for('web.logout_api') }}" method="post">
-            <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
-            <button class="button-secondary button-compact" type="submit">退出登录</button>
-          </form>
-        </div>
-        {% else %}
-        <span class="demo-tag">课程演示环境</span>
-        {% endif %}
+      <a class="brand" href="{{ url_for('web.home') }}">
+        <img class="school-badge" src="{{ url_for('static', filename='school-badge.png') }}" alt="福州大学校徽" width="40" height="40">
+        <img class="school-wordmark" src="{{ url_for('static', filename='school-wordmark.png') }}" alt="福州大学" height="36">
         <span class="header-divider" aria-hidden="true"></span>
-        <img class="school-badge" src="{{ url_for('static', filename='school-badge.png') }}" alt="校徽" width="34" height="34">
+        <span class="brand-text"><strong>课题组活动</strong><small>会议室预约</small></span>
+      </a>
+      {% if user %}
+      <nav class="primary-nav" aria-label="主要导航">
+        <a href="{{ url_for('web.home') }}"{% if request.endpoint == 'web.home' %} aria-current="page"{% endif %}>预约</a>
+        <a href="{{ url_for('web.my_page') }}"{% if request.endpoint == 'web.my_page' %} aria-current="page"{% endif %}>已生效预约</a>
+        <a href="{{ url_for('web.applications_page') }}"{% if request.endpoint == 'web.applications_page' %} aria-current="page"{% endif %}>{{ '申请记录' if user.role == 'member' else '申请与审批' }}</a>
+        {% if user.role == 'admin' %}<a href="{{ url_for('web.admin_page') }}"{% if request.endpoint == 'web.admin_page' %} aria-current="page"{% endif %}>管理</a>{% endif %}
+      </nav>
+      <div class="account">
+        <span class="account-avatar" aria-hidden="true">{{ user.display_name[:1] if user.display_name else '用' }}</span>
+        <span class="account-name">{{ user.display_name }}</span>
+        <span class="role">{{ {'admin': '管理员', 'teacher': '导师', 'member': '学生'}[user.role] }}</span>
+        <form id="logout-form" action="{{ url_for('web.logout_api') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+          <button class="button-secondary button-compact" type="submit">退出登录</button>
+        </form>
       </div>
+      {% else %}
+      <span class="demo-tag">课程原型 · 演示环境</span>
+      {% endif %}
     </div>
   </header>
   <main id="main" class="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
-  <footer class="site-footer">课题组会议室预约系统 · 课程演示环境</footer>
+  <footer class="site-footer">课题组活动与会议室预约 · 课程演示环境</footer>
 </body>
 </html>

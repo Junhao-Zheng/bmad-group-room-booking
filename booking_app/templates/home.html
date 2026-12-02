@@ -1,15 +1,29 @@
 {% extends "base.html" %}
 {% block title %}会议室与共享日程 · 课题组会议室预约系统{% endblock %}
 {% block content %}
-<div class="page-intro">
-  <h1>会议室与共享日程</h1>
-  <p class="muted">查询可用会议室、提交预约申请并查看每日占用安排，所有时间均为北京时间。</p>
-  <p id="auth-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
-  <a id="relogin-link" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>
+<section class="hero-banner" aria-labelledby="home-hero-title">
+  <h1 id="home-hero-title">会议室与共享日程</h1>
+  <div class="hero-actions">
+    <a class="hero-btn-primary" href="#availability-panel">查找空闲会议室</a>
+    <a class="hero-btn-ghost" href="#schedule-panel">浏览共享日程</a>
+  </div>
+</section>
+<p id="auth-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
+<a id="relogin-link" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>
+
+<div class="steps-strip" aria-label="预约步骤">
+  <div class="step-item"><span class="step-num">01</span><span class="step-title">查询空闲时段</span></div>
+  <div class="step-item"><span class="step-num">02</span><span class="step-title">选择会议室</span></div>
+  <div class="step-item"><span class="step-num">03</span><span class="step-title">提交并跟进</span></div>
 </div>
-<section class="card availability-panel" aria-labelledby="availability-title">
+
+<section id="availability-panel" class="card availability-panel" aria-labelledby="availability-title">
   <h2 id="availability-title">查询可用会议室</h2>
-  <p class="muted" id="availability-hint">北京时间 08:00—22:00 开放，至少 3 人。可按任意整分钟选择未来 7 天内、同一天的 30 分钟至 4 小时时段。查询不锁定资源。</p>
+  <div class="booking-notice" id="availability-hint">
+    <p class="booking-notice-title">预约须知</p>
+    <p><strong>开放时段</strong> 每日 08:00—22:00（北京时间）。普通预约和周期首场须在未来 7 天内结束。</p>
+    <p><strong>基本规则</strong> 至少 3 人且不超过房间容量。同日 30 分钟至 4 小时，起止可选任意整分钟。查询不锁定资源，学生申请经本人导师批准后生效。</p>
+  </div>
   <noscript><p class="notice">查询可用会议室需要启用 JavaScript；会议室目录仍可阅读。</p></noscript>
   <form id="availability-form" action="{{ url_for('web.availability_api') }}" method="get" aria-describedby="availability-hint" novalidate>
     <div class="availability-fields">
@@ -38,6 +52,7 @@
     <ul id="availability-items" class="room-list"></ul>
   </div>
 </section>
+
 <section id="booking-panel" class="card booking-panel" aria-labelledby="booking-title" hidden>
   <h2 id="booking-title">{{ '提交预约申请' if user.role == 'member' else '填写预约信息' }}</h2>
   {% if user.role == 'member' %}<p class="notice">学生提交申请后尚未占用会议室，仅本人导师批准后生效。请到“申请记录”查看进度。</p>{% endif %}
@@ -73,22 +88,23 @@
   <p id="booking-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></p>
   <a id="booking-relogin" class="relogin-link" href="{{ url_for('web.login_page') }}" hidden>重新登录</a>
 </section>
+
 <div class="schedule-layout">
   <section class="card room-directory" aria-labelledby="rooms-title">
-    <h2 id="rooms-title">会议室列表</h2>
+    <h2 id="rooms-title">会议室目录</h2>
     <p class="muted">共 {{ rooms.total }} 间会议室</p>
     {% if rooms.total %}
     <ul class="room-list">
       {% for room in rooms['items'] %}
-      <li><h3>{{ room.name }}</h3><p>{{ room.location }}</p><p class="muted">可容纳 {{ room.capacity }} 人</p></li>
+      <li><h3 class="room-name-dot">{{ room.name }}</h3><p>{{ room.location }}</p><p class="muted">可容纳 {{ room.capacity }} 人</p></li>
       {% endfor %}
     </ul>
     {% else %}
     <p class="notice" role="status">暂无会议室，请联系管理员确认演示资源。</p>
     {% endif %}
   </section>
-  <section class="card schedule-panel" aria-labelledby="schedule-title">
-    <h2 id="schedule-title">每日日程安排</h2>
+  <section id="schedule-panel" class="card schedule-panel" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">共享日程</h2>
     <noscript><p class="notice">查询日程需要启用 JavaScript 才能提交条件和显示结果；会议室目录仍可阅读。</p></noscript>
     <form id="schedule-form" action="{{ url_for('web.schedule_api') }}" method="get" novalidate>
       <div class="form-field">
