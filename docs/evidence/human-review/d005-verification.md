@@ -5,4 +5,4 @@
 - `.venv/bin/python -m unittest tests.test_auth tests.test_create_booking -v`：48项通过，见[d005-targeted-tests.txt](d005-targeted-tests.txt)。
 - `PYTHONPATH=. .venv/bin/python docs/evidence/human-review/d005-probe.py`：实际执行两个合成账号顺序预约，先201、重叠409且预约/槽/审计计数不变、相邻201。见[探针](d005-probe.py)和[结果](d005-probe.json)。该探针使用Flask测试客户端及临时库，不是真浏览器或真实人员试用；没有新增并发实验或把它计入399项JS/208项Python套件数。既有并发证据按原版本保留。
 
-尚未设置真实账号、407容量或实际推广。普通学生是否能预约、管理员由谁担任以及共享内容可见性待用户逐项复核。用户U-08的中间选择由U-10取代；实验A冻结输入及历史开发过程不回写。
+尚未设置真实账号、共用会议室容量或实际推广。普通学生是否能预约、管理员由谁担任以及共享内容可见性待用户逐项复核。用户U-08的中间选择由U-10取代；实验A冻结输入及历史开发过程不回写。

@@ -1,6 +1,6 @@
 # 三人小组分工与项目验证
 
-小组成员为郑俊豪、刘茜雅、黄欣。下表列出全项目各交付模块的主负责人、配合人、交付归口与项目验证结果。仓库中历史 Git 提交由组长开发环境集中整理，详见 [AI 使用与贡献说明](ai-use-and-contributions.md) 的如实披露。
+小组成员为 **郑俊豪（2601020043）**、**刘茜雅（2601020041）**、**黄欣（2601020037）**。下表列出全项目各交付模块的主负责人、配合人、交付归口与项目验证结果。仓库中历史 Git 提交由组长开发环境集中整理，详见 [AI 使用与贡献说明](ai-use-and-contributions.md) 的如实披露。
 
 ## 1. 模块责任分工
 
@@ -25,9 +25,9 @@
 
 | 负责人 | 归口模块 | 当前交付状态 | 主要入口 |
 |---|---|---|---|
-| 郑俊豪 | 需求基线、人机决策、网站试用反馈与交付统筹 | 25 条决策（8 次实质修改）与 9 项网站试用反馈全部落地并闭环验证 | [decision-log.md](../decision-log.md)、[feedback-2026-11-17.md](evidence/feedback-2026-11-17.md) |
-| 刘茜雅 | 架构 ADR、v7 实现规则、运行说明与 NFR 质量验证 | 8 项 ADR、16 条 v7 规则、264 Python / 415 JS 全量测试及 Chrome 双视口/重启/性能验证通过 | [architecture.md](../_bmad-output/planning-artifacts/architecture.md)、[traceability.md](traceability.md)、[verification.md](verification.md) |
-| 黄欣 | 史诗故事、两次冲刺、实验 A、复盘、`bmb` 扩展与演示录屏 | 12+5 故事、两轮冲刺、实验 A 负结果、完整五指标与文献对照复盘、`bmad-doc-sync-audit` 及平衡版演示录屏均已收口 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[experiment-a-results.md](experiment-a-results.md)、[retrospective.md](../retrospective.md)、[bmb-custom-workflow.md](bmb-custom-workflow.md)、[demonstration-plan.md](demonstration-plan.md) |
+| 郑俊豪（2601020043） | 需求基线、人机决策、网站试用反馈与交付统筹 | 25 条决策（8 次实质修改）与 9 项网站试用反馈全部落地并闭环验证 | [decision-log.md](../decision-log.md)、[feedback-2026-11-17.md](evidence/feedback-2026-11-17.md) |
+| 刘茜雅（2601020041） | 架构 ADR、v7 实现规则、运行说明与 NFR 质量验证 | 8 项 ADR、16 条 v7 规则、264 Python / 415 JS 全量测试及 Chrome 双视口/重启/性能验证通过 | [architecture.md](../_bmad-output/planning-artifacts/architecture.md)、[traceability.md](traceability.md)、[verification.md](verification.md) |
+| 黄欣（2601020037） | 史诗故事、两次冲刺、实验 A、复盘、`bmb` 扩展与演示录屏 | 12+5 故事、两轮冲刺、实验 A 负结果、完整五指标与文献对照复盘、`bmad-doc-sync-audit` 及平衡版演示录屏均已收口 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[experiment-a-results.md](experiment-a-results.md)、[retrospective.md](../retrospective.md)、[bmb-custom-workflow.md](bmb-custom-workflow.md)、[demonstration-plan.md](demonstration-plan.md) |
 
 ## 3. 人工业务复核与试用记录
 

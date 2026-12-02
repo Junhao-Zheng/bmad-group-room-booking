@@ -19,7 +19,7 @@ class MinuteMigrationTests(unittest.TestCase):
                 start = epoch("2026-11-18T15:00")
                 conn.execute("INSERT INTO users(id,username,display_name,password_hash,role,created_at) VALUES(1,'teacher','导师','hash','teacher',?)", (start,))
                 conn.execute("INSERT INTO users(id,username,display_name,password_hash,role,created_at,supervisor_id) VALUES(2,'student','学生','hash','member',?,1)", (start,))
-                conn.execute("INSERT INTO rooms VALUES(1,'讨论室','407',10,?,?)", (start,start))
+                conn.execute("INSERT INTO rooms VALUES(1,'讨论室','实验楼',10,?,?)", (start,start))
                 conn.execute("INSERT INTO reservations(id,kind,room_id,user_id,title,purpose,attendees,start_at,end_at,intent_key,request_payload,created_at) VALUES(1,'booking',1,1,'组会','讨论',3,?,?,?, ?,?)",
                              (start,start+3600,'old-minute-key-01',json.dumps({'title':'组会'}),start))
                 conn.executemany("INSERT INTO occupancy_slots VALUES(1,?,1)", [(start,), (start+1800,)])

@@ -21,7 +21,7 @@ class BatchMaintenanceTests(unittest.TestCase):
         self.actors={}
         with db.write_transaction(self.path) as conn:
             for room_id in (1,2):conn.execute('INSERT INTO rooms VALUES(?,?,?,?,?,?)',
-                (room_id,f'会议室{room_id}','2号楼',20,self.clock.now,self.clock.now))
+                (room_id,f'会议室{room_id}','实验楼',20,self.clock.now,self.clock.now))
             for row in conn.execute('SELECT * FROM users'):
                 token=auth.token_digest('token-'+row['username'])
                 conn.execute('INSERT INTO sessions VALUES(?,?,?,?,?)',(token,row['id'],'csrf',self.clock.now,self.clock.now+60*86400))
@@ -138,7 +138,7 @@ class BatchMaintenanceTests(unittest.TestCase):
         with db.write_transaction(self.path) as conn:
             for room_id in range(3,23):
                 conn.execute('INSERT INTO rooms VALUES(?,?,?,?,?,?)',
-                    (room_id,f'竞争房间{room_id}','2号楼',20,self.clock.now,self.clock.now))
+                    (room_id,f'竞争房间{room_id}','实验楼',20,self.clock.now,self.clock.now))
         pairs=[]
         for room_id in range(3,23):
             payload=dict(room_id=room_id,title='待批准组会',purpose='研究',attendees=3,

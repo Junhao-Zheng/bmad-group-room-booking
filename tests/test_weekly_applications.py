@@ -23,7 +23,7 @@ class WeeklyTests(unittest.TestCase):
         seed_users(self.path,accounts(),self.clock)
         self.actors={}
         with db.write_transaction(self.path) as conn:
-            conn.execute("INSERT INTO rooms VALUES(1,'407','2号楼',20,?,?)",(self.clock.now,self.clock.now))
+            conn.execute("INSERT INTO rooms VALUES(1,'研讨室A','实验楼',20,?,?)",(self.clock.now,self.clock.now))
             for row in conn.execute('SELECT * FROM users'):
                 token=auth.token_digest('token-'+row['username'])
                 conn.execute('INSERT INTO sessions VALUES(?,?,?,?,?)',(token,row['id'],'csrf',self.clock.now,self.clock.now+70*86400))

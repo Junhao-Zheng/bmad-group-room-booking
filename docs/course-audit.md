@@ -6,7 +6,7 @@
 
 | 讲义要求 | 仓库交付物 | 核对结果 |
 |---|---|---|
-| 1. `product-brief.md`（真实问题、目标用户、成功度量、范围外） | [product-brief.md](../_bmad-output/planning-artifacts/product-brief.md)、[user-inputs.md](evidence/user-inputs.md) | 🟢 齐备：已记录真实课题组场景（2 号楼 407、微信群通知偶撞期）与大组共享范围变更（D-005） |
+| 1. `product-brief.md`（真实问题、目标用户、成功度量、范围外） | [product-brief.md](../_bmad-output/planning-artifacts/product-brief.md)、[user-inputs.md](evidence/user-inputs.md) | 🟢 齐备：已记录真实课题组场景（实验楼共用会议室、微信群通知偶撞期）与大组共享范围变更（D-005） |
 | 2. `PRD.md`（编号 FR、≥2 条可测 NFR、范围外） | [PRD.md](../_bmad-output/planning-artifacts/PRD.md)（v2：FR-01—24、NFR-01—04） | 🟢 齐备：已涵盖 Epic 4 审批/周期/批量停用及 v7 任意分钟/08:00—22:00/最少 3 人条款 |
 | 3. `architecture.md`（≥5 条 ADR，均含被否决备选与理由） | [architecture.md](../_bmad-output/planning-artifacts/architecture.md)（8 条 ADR） | 🟢 齐备：8 条 ADR 均列明被否决备选与代价，顶部已同步 schema v7 任意分钟精确区间判重说明 |
 | 4. `epics.md` + 故事卡（≥3 史诗、≥12 故事、可测 AC） | [epics.md](../_bmad-output/planning-artifacts/epics.md)、`_bmad-output/implementation-artifacts/` | 🟢 齐备：原 3 史诗 12 故事 + Epic 4 五故事均具备 Given/When/Then 验收标准，活动故事卡路径已去本机硬编码 |
