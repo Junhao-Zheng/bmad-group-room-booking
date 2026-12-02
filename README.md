@@ -2,7 +2,7 @@
 
 面向课题组及大组共用会议室的预约原型（学生申请 → 所属导师审批；导师直接预约），完整落地冲突检测、8 周周期预约、取消确认与批量维修停用，并保存 BMAD-Method v6.12.1 需求、架构、冲刺、对照实验 A 与自建 `bmb` 工作流全过程证据。
 
-> **Word 版完整说明文档（含成员名单、BMAD 交互全过程、文件结构与运行指引）：** [`README.docx`](README.docx)
+> **Word 版项目说明文档（含小组成员名单、与 BMAD 智能体交互过程及最终文件结构）：** [`README.docx`](README.docx)
 >
 > **交付状态：** 数据库 **schema v7**（`08:00—22:00`、≥3 人、任意整分钟判重）；**264 项 Python + 415 项 JS 测试全通**；Chrome 桌面/手机双视口通过；`bmad-doc-sync-audit` 门禁 **PASS（0 漂移）**；[演示视频（6分53秒）](demo/room-booking-demo.mp4) · [交付核对表](docs/course-audit.md)。
 
@@ -18,7 +18,7 @@
 
 ## 与 BMAD 智能体的交互过程
 
-本项目采用 BMAD 三档中的**完整方案设计**，遵循“**显式假设先行 → 人工业务推翻 + 实测迭代 → 自动门禁收口**”七阶段闭环（完整图文与 8 次推翻 AI 明细见 [`README.docx`](README.docx) 和 [decision-log.md](decision-log.md)）：
+本项目采用 BMAD 三档中的**完整方案设计**，遵循“**显式假设先行 → 人工业务推翻 + 实测迭代 → 自动门禁收口**”七阶段闭环（Word 版说明见 [`README.docx`](README.docx)，完整 25 条决策见 [decision-log.md](decision-log.md)）：
 
 | 阶段 | 日期 | 调用技能 / 角色 | 关键人机交互与核心产出 |
 |---|---|---|---|
